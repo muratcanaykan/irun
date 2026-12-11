@@ -156,6 +156,10 @@ a {
   border: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   top: 1rem;
@@ -1105,6 +1109,379 @@ a {
   color: var(--text-soft);
 }
 
+/* JS çalışınca aktif sekmenin arkasında kayan bir ışık hapı oluyor */
+.filter-tabs {
+  position: relative;
+  isolation: isolate;
+}
+
+.filter-tabs__beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background: light-dark(var(--ink), var(--sun));
+  border-radius: var(--radius-pill);
+  box-shadow:
+    4px 4px 0 light-dark(var(--sun), var(--cobalt)),
+    0 0 26px light-dark(rgb(255 210 63 / 0.6), rgb(35 64 232 / 0.7));
+  pointer-events: none;
+}
+
+.filter-tabs.has-beam .filter-tab {
+  background: transparent;
+}
+
+.filter-tabs.has-beam .filter-tab[aria-pressed="true"] {
+  border-color: transparent;
+}
+
+/* ürün kartı */
+.product-card {
+  --card-color: var(--cream);
+  --card-text: var(--ink);
+  perspective: 1400px;
+  rotate: -1deg;
+  view-transition-class: product-card;
+}
+
+.product-card:nth-child(even) {
+  rotate: 1.2deg;
+}
+
+.product-card:nth-child(3n) {
+  rotate: -0.4deg;
+}
+
+.product-card--cobalt { --card-color: var(--cobalt); --card-text: var(--milk); }
+.product-card--ice { --card-color: var(--ice); }
+.product-card--mint { --card-color: var(--mint); }
+.product-card--lime { --card-color: var(--lime); }
+.product-card--tomato { --card-color: var(--tomato); }
+.product-card--sun { --card-color: var(--sun); }
+.product-card--lilac { --card-color: var(--lilac); }
+.product-card--pink { --card-color: var(--pink); }
+.product-card--ink { --card-color: #241c17; --card-text: var(--milk); }
+
+.product-card__inner {
+  display: grid;
+  height: 100%;
+}
+
+/* iki yüz aynı hücrede üst üste duruyor */
+.product-card__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--card-text);
+  background: var(--card-color);
+  border: var(--border-w) solid var(--rim);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  backface-visibility: hidden;
+}
+
+.product-card__back {
+  gap: 1rem;
+  padding: 1.75rem 1.5rem;
+  visibility: hidden;
+}
+
+.product-card.is-flipped .product-card__front {
+  visibility: hidden;
+}
+
+.product-card.is-flipped .product-card__back {
+  visibility: visible;
+}
+
+.product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.05;
+  margin: 0.75rem 0.75rem 0;
+  overflow: hidden;
+  background: var(--cream);
+  border: var(--border-w) solid var(--rim);
+  border-radius: calc(var(--radius-lg) - 0.75rem);
+  container-type: inline-size;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--milk);
+  background: var(--ink);
+  border-radius: var(--radius-pill);
+  rotate: -6deg;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--milk);
+  border: var(--border-w) solid var(--rim);
+  border-radius: 50%;
+  box-shadow: var(--shadow-hard-sm);
+  cursor: pointer;
+}
+
+.fav-btn__heart {
+  width: 22px;
+  height: 20px;
+  background: var(--ink);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 19.6S3.5 13.9 3.5 8.6C3.5 5.6 5.7 3.5 8.5 3.5c1.6 0 2.8.8 3.5 2 .7-1.2 1.9-2 3.5-2 2.8 0 5 2.1 5 5.1 0 5.3-8.5 11-8.5 11z' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fav-btn[aria-pressed="true"] .fav-btn__heart {
+  background: var(--tomato);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20.8S2.2 14.4 2.2 8.4C2.2 4.9 4.8 2.3 8.1 2.3c1.7 0 3 .8 3.9 2 .9-1.2 2.2-2 3.9-2 3.3 0 5.9 2.6 5.9 6.1 0 6-9.8 12.4-9.8 12.4z'/%3E%3C/svg%3E");
+}
+
+.product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.product-card__meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.product-card__name {
+  font-size: clamp(1.9rem, 3vw, 2.3rem);
+}
+
+.product-card__desc {
+  flex: 1;
+  font-size: 0.98rem;
+}
+
+.product-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 2px dashed color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3rem;
+}
+
+.price__digits {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.price__currency {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.price__unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.price__saving {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* fiyat rakamları makara gibi dönüyor */
+.reel {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+}
+
+.reel__strip {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--digit, 0) * -1.1em);
+}
+
+.reel__strip span {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1em;
+  text-align: center;
+}
+
+.flip-btn {
+  padding: 0.55rem 0.95rem;
+  font: 700 0.9rem/1 var(--font-body);
+  color: inherit;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.flip-btn:hover {
+  color: var(--card-color);
+  background: var(--card-text);
+}
+
+.product-card__back-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.product-card__per {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.nutrition {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  margin: 0;
+}
+
+.nutrition__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.nutrition dt {
+  font-weight: 600;
+}
+
+.nutrition dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.flip-btn--back {
+  align-self: flex-start;
+}
+
+/* fotoğraf yokken CSS ile çizilen şişe */
+.bottle {
+  display: grid;
+  grid-template-rows: 14% 1fr;
+  justify-items: center;
+  width: 34%;
+  aspect-ratio: 0.58;
+  filter: drop-shadow(5px 5px 0 var(--ink));
+}
+
+.bottle--mini {
+  width: 28%;
+  aspect-ratio: 0.7;
+}
+
+.bottle__cap {
+  position: relative;
+  z-index: 1;
+  width: 55%;
+  background: var(--card-color);
+  border: 3px solid var(--ink);
+  border-radius: 8px 8px 4px 4px;
+}
+
+.bottle__body {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  margin-top: -3px;
+  overflow: hidden;
+  background: var(--milk);
+  border: 3px solid var(--ink);
+  border-radius: 40% 40% 18% 18% / 20% 20% 9% 9%;
+}
+
+.bottle__label {
+  padding: 0.35em 0;
+  font-family: var(--font-display);
+  font-size: 10cqi;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  color: var(--card-text);
+  background: var(--card-color);
+  border-block: 3px solid var(--ink);
+}
+
+.product-card.is-skeleton {
+  min-height: 30rem;
+  background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 300% 100%;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.shop__empty,
+.shop__error {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: var(--border-w) dashed var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.shop__empty p,
+.shop__error p {
+  max-width: 42ch;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
 /* form alanları */
 .field {
   display: grid;
@@ -1567,6 +1944,113 @@ textarea.field__input {
     opacity: 1;
     translate: 0 0;
   }
+
+  /* ürün kartları */
+  .product-card {
+    transition:
+      rotate 0.4s var(--ease-bounce),
+      translate 0.4s var(--ease-bounce);
+  }
+
+  .product-card:not(.is-skeleton):hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+
+  .product-card__inner {
+    transform-style: preserve-3d;
+    transition: rotate 0.7s var(--ease-out);
+  }
+
+  /* hareket azaltılmamışsa kart 3B döner */
+  .product-card__back,
+  .product-card.is-flipped .product-card__front {
+    visibility: visible;
+  }
+
+  .product-card__back {
+    rotate: y 180deg;
+  }
+
+  .product-card.is-flipped .product-card__inner {
+    rotate: y 180deg;
+  }
+
+  .product-card__media img {
+    transition: scale 0.5s var(--ease-out);
+  }
+
+  .product-card:hover .product-card__media img {
+    scale: 1.05;
+  }
+
+  .reel__strip {
+    transition: translate 0.8s var(--ease-bounce);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .filter-tabs__beam.is-ready {
+    transition:
+      translate 0.5s var(--ease-bounce),
+      width 0.5s var(--ease-bounce),
+      height 0.3s ease;
+  }
+
+  .fav-btn.is-popping {
+    animation: heart-pop 0.45s var(--ease-bounce);
+  }
+
+  .product-card.is-skeleton {
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* filtrelerken kartların yer değiştirmesi (View Transitions) */
+  ::view-transition-group(.product-card) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-new(.product-card):only-child {
+    animation: card-in 0.35s var(--ease-out) both;
+  }
+
+  ::view-transition-old(.product-card):only-child {
+    animation: card-out 0.25s ease-in both;
+  }
+}
+
+@keyframes heart-pop {
+  0% { scale: 1; }
+  40% { scale: 1.35; }
+  70% { scale: 0.9; }
+  100% { scale: 1; }
+}
+
+@keyframes shimmer {
+  to { background-position: -150% 0; }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes card-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+/* sadece ürün kartları geçiş yapsın, sayfanın geri kalanı etkileşimli kalsın */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
