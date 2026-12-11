@@ -32,8 +32,8 @@
   --lime: #b9e769;
 
   /* temaya göre değişenler (gündüz, gece) */
-  --bg: light-dark(var(--milk), #17120f);
-  --surface: light-dark(var(--cream), #231b16);
+  --bg: light-dark(var(--cream), #17120f);
+  --surface: light-dark(var(--milk), #231b16);
   --surface-2: light-dark(#ffffff, #2d241e);
   --text: light-dark(var(--ink), var(--cream));
   --text-soft: light-dark(#5e5249, #cdbdaa);
