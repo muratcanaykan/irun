@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -147,8 +149,23 @@
           <h2 class="section__title" id="weather-title">Ayran endeksi</h2>
           <p class="section__lead">Şehrini seç, havaya bakıp bugün kaç şişelik bir gün olduğunu söyleyelim.</p>
         </div>
-        <div class="weather__box" id="weather-box">
-          <!-- hava durumu js/home.js ile doluyor -->
+        <div class="weather__box">
+          <div class="weather__controls">
+            <label class="field__label" for="city-select">Şehir</label>
+            <select class="field__input" id="city-select">
+              <option value="rize">Rize</option>
+              <option value="trabzon">Trabzon</option>
+              <option value="istanbul">İstanbul</option>
+              <option value="ankara">Ankara</option>
+              <option value="izmir">İzmir</option>
+              <option value="antalya">Antalya</option>
+              <option value="erzurum">Erzurum</option>
+            </select>
+          </div>
+          <!-- hava durumu js/home.js ile Open-Meteo'dan geliyor -->
+          <div class="weather__result" id="weather-result" aria-live="polite">
+            <p>Ayran endeksini görmek için JavaScript'in açık olması gerekiyor.</p>
+          </div>
         </div>
       </section>
 
