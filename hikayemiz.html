@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikayemiz | I Run</title>
+  <meta name="description" content="I Run, Rize sahilinde bir koşunun sonunda doğdu. Yayladan şişeye uzanan yolumuz ve koşu kulübümüz.">
+  <meta name="theme-color" content="#15110E">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <div class="frame">
+    <header class="site-header">
+      <div class="header-bar">
+        <a class="brand" href="index.html" aria-label="I Run ana sayfa">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="9" y="3" width="22" height="7" rx="3" fill="#2340E8" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="6" y="9" width="28" height="28" rx="11" fill="#FFFBF2" stroke="currentColor" stroke-width="2.5"/>
+            <circle class="eye" cx="15" cy="21" r="3.2" fill="#15110E"/>
+            <circle class="eye" cx="25" cy="21" r="3.2" fill="#15110E"/>
+            <path d="M15 29q5 4 10 0" fill="none" stroke="#15110E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand__name">I RUN</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Ana menü">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+            <span class="nav-toggle__icon" aria-hidden="true"></span>
+            <span class="nav-toggle__label">Menü</span>
+          </button>
+          <ul class="site-menu" id="site-menu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urunler.html">Ürünler</a></li>
+            <li><a href="hikayemiz.html" aria-current="page">Hikayemiz</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <span class="visually-hidden theme-toggle__to-dark">Gece koşusu temasına geç</span>
+          <span class="visually-hidden theme-toggle__to-light">Gündüz temasına geç</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero page-hero--mint" aria-labelledby="page-title">
+        <p class="eyebrow">Hikayemiz</p>
+        <h1 class="page-hero__title" id="page-title">Rize'de bir koşudan sonra doğdu</h1>
+        <p class="page-hero__text">Ilık bir ayran, yorgun bacaklar ve "bu daha iyi olabilirdi" diyen iki koşucu.</p>
+      </section>
+
+      <section class="section story" aria-labelledby="story-title">
+        <div class="story__grid">
+          <div class="story__text">
+            <h2 class="section__title" id="story-title">Bakkaldan çıkan fikir</h2>
+            <p>2023 yazında Rize sahilinde 10 kilometrelik bir koşuyu bitirdik ve ilk gördüğümüz bakkaldan bir ayran aldık. Ilıktı, köpüğü yoktu, tuzu da yetmiyordu. Koşudan sonra en çok istediğimiz şey tam da buydu ama böyle değil.</p>
+            <p>Ertesi hafta Kaçkarlar'daki bir yayla evinde, bir teyzenin yayığından çıkan ayranı içtik. O an karar verdik: Bu tadı şişeleyip koşanlara ulaştıracaktık.</p>
+          </div>
+          <figure class="photo photo--wide">
+            <div class="photo__placeholder">Fotoğraf: Rize yaylası</div>
+            <figcaption>Sütümüz Kaçkarlar'daki küçük yayla çiftliklerinden geliyor.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section process" aria-labelledby="process-title">
+        <div class="section__head">
+          <p class="eyebrow">Yayladan şişeye</p>
+          <h2 class="section__title" id="process-title">Dört adımda I Run</h2>
+        </div>
+        <ol class="steps">
+          <li class="step step--ice">
+            <span class="step__num">01</span>
+            <h3>Yayla sütü</h3>
+            <p>Süt her sabah yayla çiftliklerinden toplanıyor ve aynı gün tesise ulaşıyor.</p>
+          </li>
+          <li class="step step--sun">
+            <span class="step__num">02</span>
+            <h3>Mayalama</h3>
+            <p>Canlı yoğurt kültürüyle 6 saat boyunca, acele etmeden mayalanıyor.</p>
+          </li>
+          <li class="step step--mint">
+            <span class="step__num">03</span>
+            <h3>Yayık</h3>
+            <p>Yoğurt, su ve kaya tuzu yayıkta çalkalanıp o meşhur köpüğe kavuşuyor.</p>
+          </li>
+          <li class="step step--pink">
+            <span class="step__num">04</span>
+            <h3>Soğuk şişe</h3>
+            <p>4°C'de cam şişeye dolduruluyor, soğuk zincirle bayiye gidiyor.</p>
+          </li>
+        </ol>
+        <div class="photo-strip">
+          <figure class="photo">
+            <div class="photo__placeholder">Fotoğraf: Geleneksel yayık</div>
+            <figcaption>Tarifimiz bir yayla evinde başladı.</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="photo__placeholder">Fotoğraf: Köpüklü ayran</div>
+            <figcaption>Köpük, yayığın imzası.</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="photo__placeholder">Fotoğraf: Üretim tesisi</div>
+            <figcaption>Küçük ama tertemiz tesisimiz.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section timeline" aria-labelledby="timeline-title">
+        <div class="section__head">
+          <p class="eyebrow">Kilometre taşları</p>
+          <h2 class="section__title" id="timeline-title">Yol haritamız</h2>
+        </div>
+        <ol class="timeline__list">
+          <li class="timeline__item">
+            <span class="timeline__year">2023</span>
+            <p>Sahilde bir koşu, bakkalda ılık bir ayran ve aklımıza düşen fikir.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__year">2024</span>
+            <p>Bir yayla evinde ilk 500 şişe. Hepsi koşu arkadaşlarımıza dağıtıldı.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__year">2025</span>
+            <p>I Run Koşu Kulübü kuruldu. İlk pazar koşusuna 12 kişi geldi.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__year">2026</span>
+            <p>Karadeniz'de 120 bayi ve 9 çeşit. Kulübümüz artık her hafta 300 kişi.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section club" id="kosu-kulubu" aria-labelledby="club-title">
+        <div class="club__grid">
+          <figure class="photo photo--wide">
+            <div class="photo__placeholder">Fotoğraf: Koşu kulübü</div>
+            <figcaption>Pazar sabahı, çay bahçelerinin arasından.</figcaption>
+          </figure>
+          <div class="club__text">
+            <p class="eyebrow">I Run Koşu Kulübü</p>
+            <h2 class="section__title" id="club-title">Pazar sabahları birlikte koşuyoruz</h2>
+            <p>Her pazar saat 08.00'de Rize sahilinde buluşuyoruz. 5 ve 10 kilometrelik iki grup var, kimse geride kalmıyor. Bitiş çizgisinde soğuk bir I Run seni bekliyor.</p>
+            <a class="btn btn--cobalt" href="iletisim.html">Kulübe katıl</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section values" aria-labelledby="values-title">
+        <div class="section__head">
+          <p class="eyebrow">Sözümüz</p>
+          <h2 class="section__title" id="values-title">Hiç değişmeyecek üç şey</h2>
+        </div>
+        <ul class="values__list">
+          <li class="value">
+            <h3>Katkı yok</h3>
+            <p>Süt, yoğurt kültürü, su ve kaya tuzu. Etiketteki içindekiler listesi bu kadar kısa.</p>
+          </li>
+          <li class="value">
+            <h3>Cam şişe</h3>
+            <p>Bütün şişelerimiz cam. Boş şişeni bayiye getirirsen bir sonrakinde indirim var.</p>
+          </li>
+          <li class="value">
+            <h3>Yerel üretici</h3>
+            <p>Sütü aldığımız 40 çiftliğin hepsi Rize'de. Kazandığımız her şey yaylada kalıyor.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__top">
+        <p class="site-footer__logo" aria-hidden="true">I RUN</p>
+        <nav class="site-footer__nav" aria-label="Alt menü">
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urunler.html">Ürünler</a></li>
+            <li><a href="hikayemiz.html">Hikayemiz</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <address class="site-footer__contact">
+          Fener Mah. Sahil Yolu No: 53, Rize<br>
+          <a href="mailto:merhaba@irun.rteuceng.com">merhaba@irun.rteuceng.com</a>
+        </address>
+      </div>
+      <p class="site-footer__bottom">© <span class="current-year">2026</span> I Run Ayran. Koş, iç, tekrarla.</p>
+    </footer>
+  </div>
+</body>
+</html>
