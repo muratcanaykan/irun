@@ -1685,6 +1685,7 @@ textarea.field__input {
 }
 
 .field.is-invalid .field__input {
+  background: light-dark(#fff0ea, #3a1d14);
   border-color: var(--error);
 }
 
@@ -1885,12 +1886,111 @@ textarea.field__input {
 }
 
 .form-success {
-  padding: 2rem;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   color: var(--ink);
   background: var(--mint);
   border: var(--border-w) solid var(--rim);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-hard);
+}
+
+.form-success h3 {
+  font-size: clamp(2.3rem, 6vw, 3.4rem);
+}
+
+.form-success p {
+  max-width: 48ch;
+  font-size: 1.1rem;
+}
+
+/* formun durduğu kart, maskot üst kenarından bakıyor */
+.form-card {
+  position: relative;
+  margin-top: clamp(6.5rem, 15vw, 8.5rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.form-card .contact-form {
+  margin-top: 0;
+}
+
+.form-mascot {
+  position: absolute;
+  right: clamp(1rem, 6%, 3rem);
+  bottom: calc(100% - 12px);
+  z-index: 1;
+  width: clamp(120px, 28%, 170px);
+  overflow: visible;
+}
+
+.form-mascot__head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.form-mascot :is(.eyes-normal, .eyes-cross, .eyes-heart, .eyes-sleep, .mouth-smile, .mouth-flat, .mouth-open) {
+  transition: opacity 0.2s;
+}
+
+.form-mascot :is(.eyes-cross, .eyes-heart, .eyes-sleep, .mouth-flat, .mouth-open) {
+  opacity: 0;
+}
+
+/* hata: gözler çarpı, ağız düz */
+.form-mascot.is-error :is(.eyes-normal, .mouth-smile) { opacity: 0; }
+.form-mascot.is-error :is(.eyes-cross, .mouth-flat) { opacity: 1; }
+
+/* başarı: kalp gözler */
+.form-mascot.is-happy :is(.eyes-normal, .mouth-smile) { opacity: 0; }
+.form-mascot.is-happy :is(.eyes-heart, .mouth-open) { opacity: 1; }
+
+/* uyku: kapalı gözler */
+.form-mascot.is-sleepy .eyes-normal { opacity: 0; }
+.form-mascot.is-sleepy .eyes-sleep { opacity: 1; }
+
+.draft-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 0.9rem 0.75rem 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sun);
+  border: var(--border-w) solid var(--rim);
+  border-radius: var(--radius-md);
+}
+
+.btn--small {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner--small {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-width: 3px;
+  border-color: rgb(255 251 242 / 0.4);
+  border-top-color: var(--milk);
+}
+
+.field__count.is-near {
+  font-weight: 700;
+  color: var(--error);
 }
 
 .info-cards {
@@ -2144,6 +2244,28 @@ textarea.field__input {
     transition-delay: calc(var(--i, 0) * 70ms);
   }
 
+  /* iletişim formu ve maskot */
+  .field.is-shaking .field__input,
+  .field.is-shaking input[type="checkbox"] {
+    animation: field-shake 0.4s ease;
+  }
+
+  .form-mascot.is-hopping .form-mascot__head {
+    animation: mascot-hop 0.18s ease;
+  }
+
+  .form-mascot.is-error .form-mascot__head {
+    animation: head-shake 0.6s ease;
+  }
+
+  .form-mascot.is-happy {
+    animation: mascot-jump 0.9s var(--ease-bounce);
+  }
+
+  .form-mascot.is-sleepy .form-mascot__head {
+    animation: mascot-doze 3s ease-in-out infinite;
+  }
+
   .gauge__fill {
     transition: clip-path 1.2s var(--ease-out);
   }
@@ -2191,6 +2313,38 @@ textarea.field__input {
 
 @keyframes spin {
   to { rotate: 360deg; }
+}
+
+@keyframes field-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -6px 0; }
+  40% { translate: 5px 0; }
+  60% { translate: -4px 0; }
+  80% { translate: 2px 0; }
+}
+
+@keyframes mascot-hop {
+  50% { translate: 0 -5px; }
+}
+
+@keyframes head-shake {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -7deg; }
+  40% { rotate: 6deg; }
+  60% { rotate: -4deg; }
+  80% { rotate: 2deg; }
+}
+
+@keyframes mascot-jump {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 0 -26px; }
+  55% { translate: 0 0; }
+  75% { translate: 0 -10px; }
+}
+
+@keyframes mascot-doze {
+  0%, 100% { translate: 0 3px; }
+  50% { translate: 0 9px; }
 }
 
 @keyframes shimmer {
