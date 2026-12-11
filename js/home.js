@@ -3,11 +3,13 @@
 // ---------- Ayran endeksi ----------
 
 const CITY_KEY = 'irun-city';
+const CITIES_URL = 'data/iller.json';
 
 // Open-Meteo anahtar istemiyor, bu yüzden repoda gizli bir bilgi yok
 const WEATHER_API = 'https://api.open-meteo.com/v1/forecast';
 
-const cities = {
+// 81 il yüklenemezse HTML'deki bu 7 şehirle devam ediyoruz
+let cities = {
   rize: { name: 'Rize', lat: 41.0201, lon: 40.5234 },
   trabzon: { name: 'Trabzon', lat: 41.0027, lon: 39.7168 },
   istanbul: { name: 'İstanbul', lat: 41.0082, lon: 28.9784 },
@@ -240,11 +242,58 @@ async function updateWeather() {
   }
 }
 
-if (citySelect && weatherResult) {
-  const savedCity = readStorage(CITY_KEY);
-  if (savedCity && cities[savedCity]) {
-    citySelect.value = savedCity;
+// 81 ili JSON'dan alıp seçim kutusuna bölge bölge (optgroup) ekliyoruz
+async function loadCities() {
+  const response = await fetch(CITIES_URL);
+  if (!response.ok) {
+    throw new Error('İl listesi alınamadı (HTTP ' + response.status + ')');
   }
+  const provinces = await response.json();
+
+  const provincesByRegion = new Map();
+  provinces
+    .slice()
+    .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+    .forEach((province) => {
+      if (!provincesByRegion.has(province.region)) {
+        provincesByRegion.set(province.region, []);
+      }
+      provincesByRegion.get(province.region).push(province);
+    });
+
+  const regionNames = [...provincesByRegion.keys()].sort((a, b) => a.localeCompare(b, 'tr'));
+  const groups = regionNames.map((region) => {
+    const group = document.createElement('optgroup');
+    group.label = region;
+
+    provincesByRegion.get(region).forEach((province) => {
+      const option = document.createElement('option');
+      option.value = province.id;
+      option.textContent = province.name;
+      group.append(option);
+    });
+
+    return group;
+  });
+
+  const loadedCities = {};
+  provinces.forEach((province) => {
+    loadedCities[province.id] = { name: province.name, lat: province.lat, lon: province.lon };
+  });
+
+  cities = loadedCities;
+  citySelect.replaceChildren(...groups);
+}
+
+async function initWeather() {
+  try {
+    await loadCities();
+  } catch (error) {
+    console.error(error);
+  }
+
+  const savedCity = readStorage(CITY_KEY);
+  citySelect.value = savedCity && cities[savedCity] ? savedCity : 'rize';
 
   citySelect.addEventListener('change', () => {
     writeStorage(CITY_KEY, citySelect.value);
@@ -252,6 +301,10 @@ if (citySelect && weatherResult) {
   });
 
   updateWeather();
+}
+
+if (citySelect && weatherResult) {
+  initWeather();
 }
 
 
