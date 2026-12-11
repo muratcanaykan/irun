@@ -1690,7 +1690,7 @@ a {
   border-color: var(--accent);
 }
 
-.field__input:focus-visible {
+.field__input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 4px 4px 0 var(--accent);
