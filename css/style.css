@@ -2026,6 +2026,56 @@ textarea.field__input {
 }
 
 
+/* 404 sayfası: "0" yerine maskot duruyor */
+.not-found {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(6rem, 12vw, 8rem) var(--gutter) var(--space-section);
+  text-align: center;
+}
+
+.not-found__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 1.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 30vw, 17rem);
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.not-found__code span {
+  text-shadow: 0.045em 0.045em 0 var(--sun);
+}
+
+.not-found__code .mascot {
+  width: clamp(6.5rem, 22vw, 12rem);
+  rotate: -8deg;
+}
+
+.not-found__title {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+}
+
+.not-found__text {
+  max-width: 46ch;
+  font-size: 1.15rem;
+  color: var(--text-soft);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+
 /* ---------- 7. Footer ---------- */
 
 .site-footer {
