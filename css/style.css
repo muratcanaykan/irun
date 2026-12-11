@@ -295,31 +295,23 @@ a {
   margin: 0;
 }
 
-.photo img,
-.photo__placeholder {
+.photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background: var(--surface);
   border: var(--border-w) solid var(--rim);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-hard-sm);
 }
 
-.photo--wide img,
-.photo--wide .photo__placeholder {
+.photo--wide img {
   aspect-ratio: 16 / 10;
 }
 
-.photo__placeholder {
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  font-weight: 700;
-  text-align: center;
-  color: var(--text-soft);
-  background:
-    repeating-linear-gradient(-45deg, var(--surface) 0 14px, transparent 14px 28px),
-    var(--surface-2);
+/* dikey fotoğraf yatay kutuya girince üst kısmı (dökülen ayran) görünsün */
+.photo .photo__img--top {
+  object-position: 50% 15%;
 }
 
 .photo figcaption {
@@ -648,10 +640,28 @@ a {
   box-shadow: var(--shadow-hard);
 }
 
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - var(--border-w));
+}
+
 .mascot {
   width: 58%;
   overflow: visible;
   filter: drop-shadow(8px 8px 0 var(--ink));
+}
+
+/* hero'da maskot fotoğrafın sol alt köşesinden koşarak giriyor */
+.hero__panel .mascot {
+  position: absolute;
+  bottom: -9%;
+  left: -8%;
+  z-index: 2;
+  width: 36%;
 }
 
 .mascot__leg {
